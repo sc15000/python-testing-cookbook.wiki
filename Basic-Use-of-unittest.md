@@ -10,7 +10,7 @@ Additionally, for readibility, it is convention to:
 
 4. name the test case class as for the DUT but appended with `Test`.
 
-###Example
+###Summary Example
 
 ``` python
 import unittest # 1
@@ -27,3 +27,6 @@ DUTClassTest(unittest.TestCase) # 4
 if __name__ == "__main__"
    unittest.main() # 3
 ```
+
+### Full Example
+See [Basic unittest example](basic_unittest.py)
