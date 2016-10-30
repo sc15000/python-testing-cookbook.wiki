@@ -6,22 +6,24 @@ We'll dive right in. In order to get the most commonly used Python testing frame
 2. prefix each test method with `test`, thereby allowing unittest to automatically discover the test(s).
 3. run the `unittest` executor (`main()`)
 
-Additionally, for readibility, it is convention to name the test case class as for the DUT but appended with `Test`.
+Additionally, for readibility, it is convention to:
+
+4. name the test case class as for the DUT but appended with `Test`.
 
 ###Example
 
 ``` python
-import unittest
+import unittest # 1
 ...
 DUTClass(object):
    ...
-DUTClassTest(unittest.TestCase)
+DUTClassTest(unittest.TestCase) # 4
 
-   def test_high_values(self):
+   def test_high_values(self): # 2
       ...
-   def test_low_values(self):
+   def test_low_values(self): # 2
       ...
 
 if __name__ == "__main__"
-   unittest.main()
+   unittest.main() # 3
 ```
