@@ -1,3 +1,5 @@
 * [Welcome!](Welcome!)
+* [Automated Testing Principles](Automated Testing Principles)
 * [Automated Testing with Python](Automated Testing with Python)
   * [Basic Use of unittest](Basic use of unittest)
+  * [Step 2](Step 2)
