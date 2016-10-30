@@ -2,5 +2,34 @@
 
 **_CAUTION: Don't be lulled into a false sense of security - any objects/data stores external to the test framework (i.e. outside of its control) are your responsibility to restore to their prior state following a test. This particularly applies to anything that has a history/memory, such as databases and file storage._**
 
+### Summary Example
 
+``` python
+
+class DUTTest(unittest.TestCase):
+   def __init__(self):
+      ...
+   def setUp(self):
+      """
+      Every test method in this class - i.e. each test - will follow a call to this method 
+      """
+      print "Preparing DUT for test"
+      ...
+   def tearDown(self):
+      """
+      Every test will be followed by a call to this method
+      """
+      ...
+   def test_first_test_item(self):
+      """
+      Will be run after setUp(), and followed by tearDown()
+      """
+      ...
+   def test_second_test_item(self):
+      """
+      Will be run after setUp(), and followed by tearDown()
+      """
+      ...
+   ...
+```
 
