@@ -15,6 +15,7 @@ Kent Beck introduced the first automated test framework in 1999 with SmallTalk. 
 
 Use the links below to navigate to more detail:
 
-* [Automated Testing Principles]()
-* [Python Automated Testing basics with the `unittest` module]()
+* [Automated Testing Principles](Automated Testing Principles)
+* [Automated Testing with Python](Automated Testing with Python)
 * [Glossary of Terms](Glossary)
+* [References](References)
