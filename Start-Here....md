@@ -17,4 +17,4 @@ Use the links below to navigate to more detail:
 
 * [Automated Testing Principles](www.github.com/sc15000/python-testing-cookbook/...)
 * [Python Automated Testing basics with the `unittest` module](www.github.com/sc15000/python-testing-cookbook/...)
-* [Glossary of Terms](www.github.com/sc15000/python-testing-cookbook/wiki/Glossary)
+* [Glossary of Terms](/wiki/Glossary)
