@@ -32,4 +32,4 @@ See [Basic unittest example](../blob/master/unittest_basic.py)
 #### Key Notes
 * Provided are `assertEquals`, `assertTrue`, `assertFalse`, `assertRaises`. 
 * Some are more useful than others. `assertEquals`, for example, will at least report the compared values on failure, whereas `assertTrue` will literally tell you that `True != False`, which is pretty pointless.
-* When comparing anything but Python's basic built-ins (lists, integers, strings, dictionaries), you'll need to define the object's __cmp__() method.
+* When comparing anything but Python's basic built-ins (lists, integers, strings, dictionaries), you'll need to define the object's `__cmp__()` method.
