@@ -33,3 +33,5 @@ class DUTTest(unittest.TestCase):
    ...
 ```
 
+### Full Example
+See [unittest example with `setUp()` and `tearDown()`](../blob/master/unittest_setup_teardown.py)
