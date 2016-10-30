@@ -11,18 +11,17 @@ Additionally, for readibility, it is convention to name the test case class as f
 ###Example
 
 ``` python
-*import unittest*
+import unittest
 ...
 DUTClass(object):
    ...
-DUTClass*Test*(*unittest.TestCase*)
+DUTClassTest(unittest.TestCase)
 
-   def *test*_high_values(self):
+   def test_high_values(self):
       ...
-   
-   def *test*_low_values(self):
+   def test_low_values(self):
       ...
 
 if __name__ == "__main__"
-   *unittest.main()*
+   unittest.main()
 ```
