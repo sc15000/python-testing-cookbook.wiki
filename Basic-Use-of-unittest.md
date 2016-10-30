@@ -1,5 +1,3 @@
-## Basic Use of `unittest`
-
 We'll dive right in. In order to get the most commonly used Python testing framework running in its most basic form, we need to:
 
 1. import the `unittest` module into our test script file, as this contains the test execution engine and the test case base class.
