@@ -3,6 +3,7 @@
 * [Test Preparation and Cleanup](#test_prep_and_cleanup)
 * [Increasing Test Output Verbosity](#verbosity)
 * [Specifying Which Tests to Run](#specifying_tests)
+* [Combining Tests from Multiple Test Case Classes into a Single Suite](#multiple_test_cases)
 
 ---
 ## Basic Use of unittest<a name="basic_unittest"></a>
@@ -139,5 +140,27 @@ Verbosity can alternatively be specified from the command line via `--quiet` and
 See [unittest example with specified tests](../blob/master/unittest_specific_tests.py)
 
 #### Key Notes
-* 
+* Notice that the key is in the fact that we can use `TestCaseClass(test_name)` to select a test method
 * Be sure to correctly spell the test method name when entering on the command-line; notice that our basic code does not first verify that the test method actually exists as an attribute of the Test Case class, so rather than simply skip the unknown test, the script raises an unhandled exception and aborts.
+
+## Combining Tests from Multiple Test Case Classes into a Single Suite <a name="multiple_test_cases"></a>
+An obvious limitation of previous examples is that we could only select tests from a single test case class to run in a single test run/suite. Here, we present a simple way to combine tests from any number of Test Cases.
+
+We do this simply by creating a suite for each Test Case class of interest and passing those suites as a list to the `TestSuite()` object:
+
+### Summary Example
+```python
+   suite1 = unittest.TestLoader().loadTestsFromTestCase(RomanNumeralConverterBasicTest)
+   suite2 = unittest.TestLoader().loadTestsFromTestCase(RomanNumeralConverterEdgeCasesTest)
+
+   suite = unittest.TestSuite([suite1, suite2])
+
+   unittest.TextTestRunner().run(suite)
+```
+
+
+### Full Example
+See 
+
+#### Key Notes
+* In practice, it is preferred for maintainability to define each test case class in a separate file, using another "test runner" script to import them and add their test methods to the suites.
