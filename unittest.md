@@ -160,7 +160,7 @@ We do this simply by creating a suite for each Test Case class of interest and p
 
 
 ### Full Example
-See 
+See [unittest example with multiple, combined test suites](../blob/master/unittest_multiple_test_cases.py)
 
 #### Key Notes
 * In practice, it is preferred for maintainability to define each test case class in a separate file, using another "test runner" script to import them and add their test methods to the suites.
