@@ -16,7 +16,11 @@
       <td>Introduces the setUp() and tearDown() methods for putting the DUT into a known configuration prior to running a test, and restoring it to its original state afterwards</td>
    </tr>
    <tr>
-      <td><a href="unittest#verbosity">Varying Test Output Verbosity</td>
-      <td>Simple means of varying the amount of detail printed in console as test execute</td>
+      <td><a href="unittest#verbosity">Varying test output verbosity</td>
+      <td>Simple means of varying the amount of detail printed on console as tests execute</td>
+   </tr>
+   <tr>
+      <td><a href="unittest#specifying_tests">Specifying particular tests to run from a given Test Case</td>
+      <td>Easy method to name, from the command-line, particular tests to be run</td>
    </tr>
 </table>
