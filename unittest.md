@@ -2,6 +2,7 @@
 * [Basic Use of unittest](#basic_unittest)
 * [Test Preparation and Cleanup](#test_prep_and_cleanup)
 * [Increasing Test Output Verbosity](#verbosity)
+* [Specifying Which Tests to Run](#specifying_tests)
 
 ---
 ## Basic Use of unittest<a name="basic_unittest"></a>
@@ -112,4 +113,31 @@ The 3 available verbosity options are:
 * 1 - default - prints a `.` for each successful test and an `E` or `F` for each that is either written in error or fails, respectively.
 * 2 - verbose - `.`/`E`/`F` are replaced with the name of the test method being executed as well as the method's docstring
 
-Verbosity can alternatively be specified from the command line via `--quiet` and `--verbose` options. 
+Verbosity can alternatively be specified from the command line via `--quiet` and `--verbose` options.
+
+## Specifying Which Tests to Run <a name="specifying_tests"></a>
+`unittest`'s `TestSuite()` class offers a means to select specific tests to run at the exclusion of all others. This is a particularly useful feature when focusing on a particular bug, which might only manifest in a subset of a Test Case Class's test methods.
+
+1. At the command-line, we specify the tests to be run, which forms the command-line argument list.
+2. The argument list is then iterated through within the code, where we add each successive named test to the test suite. 3. We then run the test suite as before.
+
+### Summary Example
+```python
+   import sys
+   if len(sys.argv) > 1:
+      suite = unittest.TestSuite()
+      for test in sys.argv[1:]
+         suite.addTest(RomanNumeralConverter(test)) # We add a test, via its string name, from any Test Case class within scope
+   else
+      suite = unittest.TestLoader().loadTestsFromTestCase(RomanNumeralConverter)
+
+   unittest.TextTestRunner().run(suite)
+
+```
+
+### Full Example
+See [unittest example with specified tests](../blob/master/unittest_specific_tests.py)
+
+#### Key Notes
+* 
+* Be sure to correctly spell the test method name when entering on the command-line; notice that our basic code does not first verify that the test method actually exists as an attribute of the Test Case class, so rather than simply skip the unknown test, the script raises an unhandled exception and aborts.
