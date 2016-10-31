@@ -1,6 +1,7 @@
 ## Contents
 * [Basic Use of unittest](#basic_unittest)
 * [Test Preparation and Cleanup](#test_prep_and_cleanup)
+* [Increasing Test Output Verbosity](#verbosity)
 
 ---
 ## Basic Use of unittest<a name="basic_unittest"></a>
@@ -11,7 +12,7 @@ We'll dive right in. In order to get the most commonly used Python testing frame
 2. prefix each test method with `test`, thereby allowing unittest to automatically discover the test(s).
 3. run the `unittest` executor (`main()`)
 
-Additionally, for readibility, it is convention to:
+Additionally, for readability, it is convention to:
 
 4. name the test case class as for the DUT but appended with `Test`.
 
