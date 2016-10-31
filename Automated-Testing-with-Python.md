@@ -23,4 +23,8 @@
       <td><a href="unittest#specifying_tests">Specifying particular tests to run from a given Test Case</td>
       <td>Easy method to name, from the command-line, particular tests to be run</td>
    </tr>
+   <tr>
+      <td><a href="unittest#">Combining tests from various Test Cases into a list of suites</td>
+      <td></td>
+   </tr>
 </table>
