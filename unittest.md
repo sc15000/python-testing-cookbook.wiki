@@ -212,8 +212,8 @@ if __name__ == "__main__":
 See [Alternative Test Suite Definition](../blob/master/unittest_suites_definition_alt.py) 
 
 #### Key Notes
-The example in this and those of the previous sections show the variety of methods available for compiling TestSuites():
+The example in this and those of the previous sections show the variety of methods available for compiling test suites:
 * Adding test methods explicitly, one-by-one
-* Combining TestSuites into a single Suite via a list - i.e. _Test Suites can be passed to the TestSuite() constructor just as TestCase() test methods can_.
-* Compiling TestSuite()s on the fly, vs creating a callable elsewhere in the module that will return a pre-prepared TestSuite()
+* Combining test suites into a single suite via a list - i.e. _TestSuite() objects can be passed to the TestSuite() constructor just as TestCase() test methods can_.
+* Compiling test suites on the fly, vs creating a callable elsewhere in the module that will return a pre-prepared TestSuite()
 * The convenience of being able to load all test methods from a `TestCase()` (`TestLoader().loadTestFromTestCase()`)
