@@ -7,12 +7,16 @@
       <th>Description</th>
    </tr>
    <tr>
-      <td rowspan="3">unittest</td>
-      <td><a href="Basic Use of unittest">Basic Use of unittest</td>
+      <td rowspan="10">unittest</td>
+      <td><a href="unittest#basic_unittest">Basic Use of unittest</td>
       <td>The fundamentals of unittest - getting our first test script running</td>
    </tr>
    <tr>
       <td><a href="unittest#test_prep_and_cleanup">Test Preparation and Cleanup</td>
       <td>Introduces the setUp() and tearDown() methods for putting the DUT into a known configuration prior to running a test, and restoring it to its original state afterwards</td>
+   </tr>
+   <tr>
+      <td><a href="unittest#verbosity">Varying Test Output Verbosity</td>
+      <td>Simple means of varying the amount of detail printed in console as test execute</td>
    </tr>
 </table>
