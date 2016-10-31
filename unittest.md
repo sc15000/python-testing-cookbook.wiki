@@ -105,3 +105,11 @@ By specifying `TextTestRunner`'s `verbosity` parameter, unittest will print the 
 
 ### Full Example
 See [unittest example with increased output verbosity](../blob/master/unittest_verbose.py)
+
+#### Key Notes
+The 3 available verbosity options are:
+* 0 - quiet - prints no test progress
+* 1 - default - prints a `.` for each successful test and an `E` or `F` for each that is either written in error or fails, respectively.
+* 2 - verbose - `.`/`E`/`F` are replaced with the name of the test method being executed as well as the method's docstring
+
+Verbosity can alternatively be specified from the command line via `--quiet` and `--verbose` options. 
