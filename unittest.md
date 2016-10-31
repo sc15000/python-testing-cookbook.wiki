@@ -4,6 +4,7 @@
 * [Increasing Test Output Verbosity](#verbosity)
 * [Specifying Which Tests to Run](#specifying_tests)
 * [Combining Tests from Multiple Test Case Classes into a Single Suite](#multiple_test_cases)
+* [Alternative test suite definition: Defining test suites elsewhere, within module-level functions](#alternative_suite_def)
 
 ---
 ## Basic Use of unittest<a name="basic_unittest"></a>
@@ -164,3 +165,55 @@ See [unittest example with multiple, combined test suites](../blob/master/unitte
 
 #### Key Notes
 * In practice, it is preferred for maintainability to define each test case class in a separate file, using another "test runner" script to import them and add their test methods to the suites.
+
+## Alternative Test Suite Definition <a name="alternate_suite_def"></a>
+It is possible to define the test suites elsewhere in the module, outside of both `__main__` and the `TestCase` class. For example, we can define module-level functions that each compile a different set of `TestCase` tests into a suite and returns it to the caller. All that then remains is to call that function within __main__ to get the suite, and pass it to the `TextTestRunner().run()` executor.
+
+### Summary Example
+
+```python
+def all():
+    """All Test Cases in this module
+
+        Compiling a suite list
+    """
+    suite1 = unittest.TestLoader().loadTestsFromTestCase(RomanNumeralConverterBasicTest)
+    suite2 = unittest.TestLoader().loadTestsFromTestCase(RomanNumeralConverterEdgeCasesTest)
+    return unittest.TestSuite([suite1, suite2])  
+
+def basic_excluding_one():
+    """All Test Cases in the Basic set, except the 'ones' test
+       
+        Using 'map' to pass each chosen test method by string to its Test Case class 
+        constructor, which returns a TestCase object
+    """
+    return unittest.TestSuite(
+            map(RomanNumeralConverterBasicTest, ["test_parsing_millenium", "test_parsing_century"]))
+
+def empty_and_one():
+    """Selecting just the invalid, empty-string test and the valid, ones test
+     
+        Individual test case addition
+    """
+    suite = unittest.TestSuite()
+    suite.addTest(RomanNumeralConverterEdgeCasesTest("test_empty_roman_numeral"))
+    suite.addTest(RomanNumeralConverterBasicTest("test_parsing_one"))
+    return suite
+...
+if __name__ == "__main__":
+     # Iterate through the list of TestSuite() generator functions
+    for suite_func in [all, basic_excluding_one, empty_and_one]:
+        print "Running suite '%s'" % suite_func.__name__
+        suite = suite_func() # Calling the function returns a TestSuite() object
+        unittest.TextTestRunner(verbosity=2).run(suite) # run the TestSuite() object, as per normal
+```
+
+### Full Example
+See [Alternative Test Suite Definition](../blob/master/unittest_suites_definition_alt.py) 
+
+#### Key Notes
+The example in this and those of the previous sections show the variety of methods available for compiling TestSuites():
+* Adding test methods explicitly, one-by-one
+* Combining TestSuites into a single Suite via a list - i.e. _Test Suites can be passed to the TestSuite() constructor just as TestCase() test methods can_.
+* Compiling TestSuite()s on the fly, vs creating a callable elsewhere in the module that will return a pre-prepared TestSuite()
+* The convenience of being able to load all test methods from a `TestCase()` (`TestLoader().loadTestFromTestCase()`)
