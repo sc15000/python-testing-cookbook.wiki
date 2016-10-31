@@ -167,7 +167,7 @@ See [unittest example with multiple, combined test suites](../blob/master/unitte
 * In practice, it is preferred for maintainability to define each test case class in a separate file, using another "test runner" script to import them and add their test methods to the suites.
 
 ## Alternative Test Suite Definition <a name="alternative_suite_def"></a>
-It is possible to define the test suites elsewhere in the module, outside of both `__main__` and the `TestCase` class. For example, we can define module-level functions that each compile a different set of `TestCase` tests into a suite and returns it to the caller. All that then remains is to call that function within __main__ to get the suite, and pass it to the `TextTestRunner().run()` executor.
+It is possible to define the test suites elsewhere in the module, outside of both `__main__` and the `TestCase` class. For example, we can define module-level functions that each compile a different set of `TestCase` tests into a suite and returns it to the caller. All that then remains is to call that function within `__main__` to get the suite, and pass it to the `TextTestRunner().run()` executor.
 
 ### Summary Example
 
