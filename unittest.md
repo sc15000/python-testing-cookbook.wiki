@@ -83,3 +83,24 @@ See [unittest example with `setUp()` and `tearDown()`](../blob/master/unittest_s
 #### Key Notes
 * There is no setUp() or tearDown() method for any of the higher levels of the framework, such as test class, module etc., so every class and module must have its own setUp() and tearDown() methods defined. `unittest2` provides this which, as a unittest backport of Python 2.7 and beyond new features, has an almost identical usage.
 * `tearDown()` lends well to integration testing, where external processes such as databases may have been opened or modified during the test and need rolling back and/or closing subsequently.
+
+---
+
+## Varying Test Output Verbosity <a name="verbosity"></a>
+
+Increasing the amount of feedback provided by unittest as the tests are executed is achieved through the use of `unittest`'s `TextTestRunner` object:
+
+### Summary Example
+
+```python
+...
+if __name__ == "__main__":
+   # First, create a suite of tests to pass to TextTestRunner
+   suite = unittest.TestLoader().loadTestsFromTestCase(RomanNumeralConverterTest)
+   unittest.TextTestRunner(verbosity=2).run(suite)
+```
+
+By specifying `TextTestRunner`'s `verbosity` parameter, unittest will print the docstring of each test as its method is executed.
+
+### Full Example
+See [unittest example with increased output verbosity](../blob/master/unittest_verbose.py)
