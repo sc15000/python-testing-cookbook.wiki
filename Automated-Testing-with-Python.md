@@ -27,4 +27,8 @@
       <td><a href="unittest#multiple_test_cases">Combining tests from various Test Cases into a list of suites</td>
       <td></td>
    </tr>
+   <tr>
+      <td><a href="unittest#alternative_suite_def">Alternative method for defining suites</td>
+      <td>Test suites can be defined elsewhere, e.g. within module-scope functions, to then be used in `__main__`</td>
+   </tr>
 </table>
