@@ -1,7 +1,6 @@
 * [Welcome!](Welcome!)
 * [Automated Testing Principles](Automated Testing Principles)
 * [Automated Testing with Python](Automated Testing with Python)
-  * [Basic Use of unittest](Basic use of unittest)
-  * [Test Preparation and Cleanup](Test Preparation and Cleanup)
+  * [unittest](unittest) 
 * [Glossary](Glossary)
 * [References](References)
