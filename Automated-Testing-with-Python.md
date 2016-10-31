@@ -12,7 +12,7 @@
       <td>The fundamentals of unittest - getting our first test script running</td>
    </tr>
    <tr>
-      <td><a href="Test Preparation and Cleanup#test_prep_and_cleanup">Test Preparation and Cleanup</td>
+      <td><a href="unittest#test_prep_and_cleanup">Test Preparation and Cleanup</td>
       <td>Introduces the setUp() and tearDown() methods for putting the DUT into a known configuration prior to running a test, and restoring it to its original state afterwards</td>
    </tr>
 </table>
