@@ -24,7 +24,7 @@
       <td>Easy method to name, from the command-line, particular tests to be run</td>
    </tr>
    <tr>
-      <td><a href="unittest#">Combining tests from various Test Cases into a list of suites</td>
+      <td><a href="unittest#multiple_test_cases">Combining tests from various Test Cases into a list of suites</td>
       <td></td>
    </tr>
 </table>
