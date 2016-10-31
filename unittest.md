@@ -217,3 +217,7 @@ The example in this and those of the previous sections show the variety of metho
 * Combining test suites into a single suite via a list - i.e. _TestSuite() objects can be passed to the TestSuite() constructor just as TestCase() test methods can_.
 * Compiling test suites on the fly, vs creating a callable elsewhere in the module that will return a pre-prepared TestSuite()
 * The convenience of being able to load all test methods from a `TestCase()` (`TestLoader().loadTestFromTestCase()`)
+
+### Selecting a Test Suite from the command-Line
+As varied as these methods are, they still all have the weakness that, embedded within the module somewhere is defined the selection of which suites to actually run. Better still would be to e.g. use Python's `argparse` module to detect a request for a list of all suites to be presented to the test engineer on the command-line, with a brief description of each. From this list, the tester can select the desired test suite as apropriate and by doing so avoids the need to open any script, rooting around trying to glean where the suites are defined, what they mean and how to omit or select them.
+This is the problem we shall remedy here:
