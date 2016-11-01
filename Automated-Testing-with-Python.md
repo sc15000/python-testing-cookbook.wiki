@@ -31,4 +31,8 @@
       <td><a href="unittest#alternative_suite_def">Alternative method for defining suites</td>
       <td>Test suites can be defined elsewhere, e.g. within module-scope functions, to then be used in __main__</td>
    </tr>
+   <tr>
+      <td><a href="unittest#command_line_suite_spec">Nominating a Test Suite from the Command-Line</td>
+      <td>Test suites can be selected at the command-line, avoiding the need to open scripts and root around for hard-coded suite lists.</td>
+   </tr>
 </table>
