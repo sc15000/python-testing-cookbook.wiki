@@ -215,14 +215,14 @@ See [Alternative Test Suite Definition](../blob/master/unittest_suites_definitio
 #### Key Notes
 The example in this and those of the previous sections show the variety of methods available for compiling test suites:
 * Adding test methods explicitly, one-by-one
-* Combining test suites into a single suite via a list - i.e. _TestSuite() objects can be passed to the TestSuite() constructor just as TestCase() test methods can_.
-* Compiling test suites on the fly, vs creating a callable elsewhere in the module that will return a pre-prepared TestSuite()
+* Combining test suites into a single suite via a list - i.e. _`TestSuite()` objects can be passed to the `TestSuite()` constructor just as `TestCase()` test methods can_.
+* Compiling test suites on the fly, vs creating a callable elsewhere in the module that will return a prepared `TestSuite()`
 * The convenience of being able to load all test methods from a `TestCase()` (`TestLoader().loadTestFromTestCase()`)
 
 ### Selecting a Test Suite from the command-Line <a name="command_line_suite_spec"></a>
-As varied as these methods are, they still all have the weakness that, embedded within the module somewhere is defined the selection of which suites to actually run. It would be better to provide a way to indicate which test suites to run from the command-line. Better still would be to present the user with a list of all test suites available, dynamically derived using Python's powerful introspection. The user could then select the desired suite accordingly. By using introspection, rather than hard-coding the list of suites available, as the DUT matures and more tests are written, the selection list will automatically update, provided the usual rules are folowed: a module-level suite definition function that returns a TestSuite() is defined, and it has an accompanying docstring.
+As varied as these methods are, they still all have the weakness that, embedded within the module somewhere is defined the selection of which suites to actually run. It would be better to provide a way to indicate which test suites to run from the command-line. Better still would be to present the user with a list of all test suites available, dynamically derived using Python's powerful introspection. The user could then select the desired suite accordingly. By using introspection, rather than hard-coding the list of suites available, as the DUT matures and more tests are written, the selection list will automatically update, provided the usual rules are folowed: a module-level suite definition function that returns a `TestSuite()` is defined, its name begins `suite`, and it has an accompanying docstring.
 
-By using this technique, the person running the test needn't open any Python files and root around for suite definitions, which means the they need not be the person who actually wrote the tests - if the tester is unavailable one day, the designer can still run the tests in their absence. This intellectual material hiding/encapsulation/abstraction is a core principle of good programming practice.
+By using this technique, the person running the test needn't open any Python files and root around for suite definitions, which means the they need not be the person who actually wrote the tests - if the tester is unavailable one day, the designer can still run the tests in their absence. This data hiding/encapsulation and abstraction approach is a core principle of good programming practice.
 
 ### Summary Example
 ```python
