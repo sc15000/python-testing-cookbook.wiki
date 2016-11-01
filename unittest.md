@@ -226,7 +226,43 @@ By using this technique, the person running the test needn't open any Python fil
 
 ### Summary Example
 ```python
+...
+def suite_basic_excluding_one():
+    """All Test Cases in the Basic set, except the 'ones' test
+    """
+    return unittest.TestSuite(
+            map(RomanNumeralConverterBasicTest, ["test_parsing_millenium", "test_parsing_century"]))
+...
+import sys # For accessing command-line arguments
 
+def usage():
+    """Dynamically discover all tests suites and present them to the user for selection"""
+    print "No test suites were specified for running!"
+
+    this_module = sys.modules[__name__]
+    module_item_names = dir(this_module)
+
+    suites = [getattr(this_module, suite) for suite in module_item_names if 
+                    suite.startswith('suite') and 
+                    callable(getattr(this_module, suite))
+             ]
+    # Display the list of available test suites, with their descriptions, to the user
+    for suite in suites:
+        print suite.__name__, " : ", suite.__doc__
+...
+if __name__ == "__main__":
+    
+    # If no test suite was specified at the command-line, the user needs some guidance:
+    if len(sys.argv) != 2: # If just the script name was entered, or more than one suite/string was nominated
+        usage()
+        sys.exit()
+    else:
+        try:
+            # Try to access the suite identified at the command-line
+            suite = getattr(sys.modules[__name__], sys.argv[1])()
+            unittest.TextTestRunner(verbosity=2).run(suite)
+        except AttributeError:
+            print "Unrecognised suite name '%s'" % sys.argv[1] 
 ```
 
 ### Full Example
