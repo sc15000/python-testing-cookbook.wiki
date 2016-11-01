@@ -5,6 +5,7 @@
 * [Specifying Which Tests to Run](#specifying_tests)
 * [Combining Tests from Multiple Test Case Classes into a Single Suite](#multiple_test_cases)
 * [Alternative test suite definition: Defining test suites elsewhere, within module-level functions](#alternative_suite_def)
+* [Specifying Test Suites on the Command-Line](#command_line_suite_spec)
 
 ---
 ## Basic Use of unittest<a name="basic_unittest"></a>
@@ -218,10 +219,18 @@ The example in this and those of the previous sections show the variety of metho
 * Compiling test suites on the fly, vs creating a callable elsewhere in the module that will return a pre-prepared TestSuite()
 * The convenience of being able to load all test methods from a `TestCase()` (`TestLoader().loadTestFromTestCase()`)
 
-### Selecting a Test Suite from the command-Line
-As varied as these methods are, they still all have the weakness that, embedded within the module somewhere is defined the selection of which suites to actually run. Better still would be to e.g. use Python's `argparse` module to detect a request for a list of all suites to be presented to the test engineer on the command-line, with a brief description of each. From this list, the tester can select the desired test suite as apropriate and by doing so avoids the need to open any script, rooting around trying to glean where the suites are defined, what they mean and how to omit or select them.
-This is the problem we shall remedy here.
+### Selecting a Test Suite from the command-Line <a name="command_line_suite_spec"></a>
+As varied as these methods are, they still all have the weakness that, embedded within the module somewhere is defined the selection of which suites to actually run. It would be better to provide a way to indicate which test suites to run from the command-line. Better still would be to present the user with a list of all test suites available, dynamically derived using Python's powerful introspection. The user could then select the desired suite accordingly. By using introspection, rather than hard-coding the list of suites available, as the DUT matures and more tests are written, the selection list will automatically update, provided the usual rules are folowed: a module-level suite definition function that returns a TestSuite() is defined, and it has an accompanying docstring.
 
-By using Python's powerful technique of introspection (self-discovery), we can design the user interface (i.e. from the command-line) in such a way that as new suites are created over time,as and when the DUT matures needing more tests, we need only write the test suite discovery method once. Subsequent suites are defined as before; create a module-level function that returns a TestSuite() object, and provide the function with a docstring, to be printed at the command-line.
+By using this technique, the person running the test needn't open any Python files and root around for suite definitions, which means the they need not be the person who actually wrote the tests - if the tester is unavailable one day, the designer can still run the tests in their absence. This intellectual material hiding/encapsulation/abstraction is a core principle of good programming practice.
 
-By using this approach, we've made the API clear and simple, meaning that, although it is indeed often the case that she who writes the test runs the test, it doesn't *have* to be that way. The interface is simple enough that, should the test engineer be absent one day, the design authorities for the DUT(s) being tested can easily run the tests in their absnece. This encapsulation of intellectual material and abstraction behind simple interfaces is a principle of good programming practice.
+### Summary Example
+```python
+
+```
+
+### Full Example
+See [nominating a test suite from the command-line](../blob/master/unittest_suite_self_discovery.py)
+
+#### Key Notes
+
