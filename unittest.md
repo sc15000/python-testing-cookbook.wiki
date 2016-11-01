@@ -220,4 +220,8 @@ The example in this and those of the previous sections show the variety of metho
 
 ### Selecting a Test Suite from the command-Line
 As varied as these methods are, they still all have the weakness that, embedded within the module somewhere is defined the selection of which suites to actually run. Better still would be to e.g. use Python's `argparse` module to detect a request for a list of all suites to be presented to the test engineer on the command-line, with a brief description of each. From this list, the tester can select the desired test suite as apropriate and by doing so avoids the need to open any script, rooting around trying to glean where the suites are defined, what they mean and how to omit or select them.
-This is the problem we shall remedy here:
+This is the problem we shall remedy here.
+
+By using Python's powerful technique of introspection (self-discovery), we can design the user interface (i.e. from the command-line) in such a way that as new suites are created over time,as and when the DUT matures needing more tests, we need only write the test suite discovery method once. Subsequent suites are defined as before; create a module-level function that returns a TestSuite() object, and provide the function with a docstring, to be printed at the command-line.
+
+By using this approach, we've made the API clear and simple, meaning that, although it is indeed often the case that she who writes the test runs the test, it doesn't *have* to be that way. The interface is simple enough that, should the test engineer be absent one day, the design authorities for the DUT(s) being tested can easily run the tests in their absnece. This encapsulation of intellectual material and abstraction behind simple interfaces is a principle of good programming practice.
