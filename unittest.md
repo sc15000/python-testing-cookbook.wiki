@@ -276,8 +276,9 @@ It is left as an exercide for the reader to extend this example to accept multip
 ## Retrospectively Incorporating unittest into Test Code <a name="retrospective"></a>
 In the event that test code is written independently of unittest, perhaps without the knowledge of its existence, it is straightforward to essentially wrap the test code in the unittest framework, bestowing it with all of unittest's usual benefits, anmely:
 * As a test framework, unittest *understands* that code is likely to fail - raising an unhandled exception as an indication of test failure cuts the test run in its tracks, thereby bypassing the remaining tests. Imagine a test suite of 100 tests where the first failed - that's 99 tests for which you have no idea of the DUT's performance. Expecting failures, `unittest` simply fails the tests when it detects an `AssertionError` exception, reports it as a test failure and gracefully moves onto the next. In the event of a syntax error, unittest reports the test as having errored but, again, moves gracefully on to the next test.
+* Python's `assert` is more intended as a safeguard - drawing attention to something unexpected - than to actually debugging and diagnosing: when an assert fails, Python just indicates the failing line of code. In contrast, `unittest` reports the actual comparison that caused the failure, providing a useful starting point.
 
-The migration to unittest is as simple as wrapping each of the original test case methods in `unittest`s `FunctionTestCase()` method. And that's it!
+The migration to `unittest` is as simple as wrapping each of the original test case methods in `unittest`s `FunctionTestCase()` method. And that's it!
 
 ### Summary Example
 
