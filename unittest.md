@@ -6,6 +6,7 @@
 * [Combining Tests from Multiple Test Case Classes into a Single Suite](#multiple_test_cases)
 * [Alternative test suite definition: Defining test suites elsewhere, within module-level functions](#alternative_suite_def)
 * [Specifying Test Suites on the Command-Line](#command_line_suite_spec)
+* [Retrospectively Migrating Old Tests to unittest](#retrospective)
 
 ---
 ## Basic Use of unittest<a name="basic_unittest"></a>
@@ -271,3 +272,47 @@ See [nominating a test suite from the command-line](../blob/master/unittest_suit
 
 #### Key Notes
 It is left as an exercide for the reader to extend this example to accept multiple test suites specified on the command-line. It is also straightforward, by using the same introspection technique for TestCase() as we did for TEstSuites, to combine test case and test suite selection from the command-line. Better still would be to define a list of each in thei own script, directing the test runner to them from the command-line - this would avoid lengthy typing at the command-line as well as unsightly and potentially confusing/error-prone command-line commands.
+
+## Retrospectively Incorporating unittest into Test Code <a name="retrospective"></a>
+In the event that test code is written independently of unittest, perhaps without the knowledge of its existence, it is straightforward to essentially wrap the test code in the unittest framework, bestowing it with all of unittest's usual benefits, anmely:
+* As a test framework, unittest *understands* that code is likely to fail - raising an unhandled exception as an indication of test failure cuts the test run in its tracks, thereby bypassing the remaining tests. Imagine a test suite of 100 tests where the first failed - that's 99 tests for which you have no idea of the DUT's performance. Expecting failures, `unitest` simply fails the tests, reports it as such and gracefully moves onto the next.
+
+The migration to unittest is as simple as wrapping each of the original test case methods in `unittest`s `FunctionTestCase()` method. And that's it!
+
+### Summary Example
+
+``` python
+...
+class RomanNumeralConverterTest(object):
+
+    def __init__(self):
+        self.converter = RomanNumeralConverter()
+
+    def test_parsing_millenium(self):
+        """Verify the DUT correctly parses millenia"""
+        assert self.converter.convert_to_decimal("M") == 1000
+...
+import unittest
+
+if __name__ == "__main__":
+
+    tester = RomanNumeralConverterTest() # Create an instance of the TestCase class
+
+    # Wrap each of the test methods in unittest's FunctionTestCase()
+    unittest_tests = [
+            tester.test_parsing_millenium,
+            ...
+            ]
+
+    suite = unittest.TestSuite()
+    for test in unittest_tests:
+        testcase = unittest.FunctionTestCase(test) # This is the critical step - migrate old test format to unittest's
+        suite.addTest(testcase) # Add the converted test to the suite
+    
+    unittest.TextTestRunner(verbosity=2).run(suite) # run the suite as normal
+```
+
+### Full Example
+See [Retrospective unittest-fitting](../blob/master/unittest_retrospective.py)
+
+#### Key Notes
