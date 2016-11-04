@@ -269,4 +269,4 @@ if __name__ == "__main__":
 See [nominating a test suite from the command-line](../blob/master/unittest_suite_self_discovery.py)
 
 #### Key Notes
-
+It is left as an exercide for the reader to extend this example to accept multiple test suites specified on the command-line. It is also straightforward, by using the same introspection technique for TestCase() as we did for TEstSuites, to combine test case and test suite selection from the command-line. Better still would be to define a list of each in thei own script, directing the test runner to them from the command-line - this would avoid lengthy typing at the command-line as well as unsightly and potentially confusing/error-prone command-line commands.
