@@ -7,6 +7,7 @@
 * [Alternative test suite definition: Defining test suites elsewhere, within module-level functions](#alternative_suite_def)
 * [Specifying Test Suites on the Command-Line](#command_line_suite_spec)
 * [Retrospectively Migrating Old Tests to unittest](#retrospective)
+* [Maximising Efficiency of Large Test Sets](#large_test_set_efficiency)
 
 ---
 ## Basic Use of unittest<a name="basic_unittest"></a>
@@ -318,3 +319,73 @@ if __name__ == "__main__":
 See [Retrospective unittest-fitting](../blob/master/unittest_retrospective.py)
 
 #### Key Notes
+
+## Maximising Efficiency of Large Test Sets <a name="large_test_set_efficiency"></a>
+Consider testing a mathematical function. For any such function there will be a set of inputs for which the function is designed to process and all else should be gracefully rejected. Furthermore, the function will expect either a collection (e.g. list) of input values, individual values, certain types of values and may or may not respond well to being passed `None` or empty collections. Clearly, there are many scenarios to verify, including either side of the upper and lower valid limits for data input values. Writing an explicit test for each of these conditions can be onerous. The task can be simplified by writing a generic 'verify' method, whose behaviour and stimuli values are determined by items in e.g. a list. For example, each test could be wrapped into a list entry, itself a list, comprising:
+`[<expected result type>, <DUT action to exercise>, <input stimuli>, <expected output>]`. By taking this approach, adding more tests in future is as quick and simple as adding an entry to the list.
+
+### Summary Example
+``` python
+   
+class RomanNumeralConverterTest(unittest.TestCase):
+
+    def setUp(self):
+        self.converter = RomanNumeralConverter()
+        self.rn_to_d = self.converter.convert_to_decimal
+        self.d_to_rn = self.converter.convert_to_numeral
+
+    def test_valid_input(self):
+        """Verify that 'ordinary' valid input is correctly processed
+        """
+        # All we do here is define the test parameters
+        tests = (
+                    (self.rn_to_d, "equals", "CLXVIII", 168),
+                    (self.d_to_rn, "equals", 19, "XIVIII"), # Deliberately failing test
+                    (self.d_to_rn, "equals", 987, "DCCCCLXXXVII")
+                )    
+        # List comprehension is just a more succinct form of 'for' loop
+        [self.verify(test) for test in tests]
+
+    def test_corner_cases(self):
+        """Verify that the DUT behaves correctly either side of the valid/invalid 
+        value boundary
+        """
+        tests = (
+                    (self.rn_to_d, "equals", "MM", 2000),
+                    (self.rn_to_d, "raises", "MMI", ValueError),
+                    (self.d_to_rn, "equals", 2000, "MM"),
+                    (self.d_to_rn, "raises", 2001, ValueError)
+                )
+        [self.verify(test) for test in tests]
+...
+    def verify(self, test_params):
+        """The workhorse of the TestCase test class - a generic approach to covering 
+        all types of tests for this DUT class.
+        """
+        # Split for readability
+        (test_method, test_condition, test_input, expected_test_output) = test_params
+        
+        # Provide test progress feedback
+        print "\nTesting that '%s' (input) %s '%s' (output)..." % (test_input, test_condition, expected_test_output)
+
+        # Test behaviour depends on condition:        
+        if test_condition == "equals":
+            self.assertEquals(test_method(test_input), expected_test_output)
+        elif test_condition == "raises":
+            self.assertRaises(expected_test_output, test_method, test_input)
+        else:
+            raise ValueError("Unknown test condition: '%s'!" % test_condition)
+        
+        print "PASS"
+
+
+if __name__ == "__main__":
+    suite = unittest.TestLoader().loadTestsFromTestCase(RomanNumeralConverterTest)
+    unittest.TextTestRunner(verbosity=2).run(suite)
+```
+
+### Full Example
+See [Testing by iteration](../blob/master/unittest_test_by_iteration.py)
+
+#### Key Notes
+* Note that what we gain in scripting convenience, we *lose* in test feedback, so this is arguably a retrograde step. Since unittest is not aware of multiple 'tests' within a single test method, it will abort on the first failure. See the example above, where the failure of the "deliberately failing" test causes subsequent test steps within that same test method to be aborted. It is recommended to use this approach for algorithmic DUT operations, which simple churn through data sets, as opposed to mechanically different tests, which may access external databases, processes etc.
